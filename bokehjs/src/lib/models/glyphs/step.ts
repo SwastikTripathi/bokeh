@@ -314,10 +314,10 @@ export class Step extends XYGlyph {
     this.prototype.default_view = StepView
 
     this.mixins<Step.Mixins>(mixins.LineScalar)
-    this.define<Step.Props>(({Float, NonNegative}) => ({
+    this.define<Step.Props>(({NonNegative, Number}) => ({
       mode: [ StepMode, "before" ],
-      pad_before: [ NonNegative(Float), 0 ],
-      pad_after: [ NonNegative(Float), 0 ],
+      pad_before: [ NonNegative(Number), 0 ],
+      pad_after: [ NonNegative(Number), 0 ],
     }))
   }
 }

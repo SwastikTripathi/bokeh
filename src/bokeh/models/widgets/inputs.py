@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 # Imports
 #-----------------------------------------------------------------------------
 
-from math import inf
+from sys import float_info
 
 from ...core.has_props import abstract
 from ...core.property.any import AnyRef
@@ -42,9 +42,9 @@ from ...core.property.numeric import Interval, NonNegative, Positive
 from ...core.property.override import Override
 from ...core.property.primitive import (
     Bool,
-    Float,
     Int,
     Null,
+    Number,
     String,
 )
 from ...core.property.readonly import Readonly
@@ -241,17 +241,17 @@ class NumericInput(InputWidget):
 
     '''
 
-    value = Either(Null, Float, Int, help="""
+    value = Either(Null, Number, Int, help="""
     Initial or entered value.
 
     Change events are triggered whenever <enter> is pressed.
     """)
 
-    low = Either(Null, Float, Int, help="""
+    low = Either(Null, Number, Int, help="""
     Optional lowest allowable value.
     """)
 
-    high = Either(Null, Float, Int, help="""
+    high = Either(Null, Number, Int, help="""
     Optional highest allowable value.
     """)
 
@@ -280,16 +280,16 @@ class Spinner(NumericInput):
 
     _mode = Override(NumericInput.mode, default="float")
 
-    step = Interval(Float, start=1e-16, end=inf, default=1, help="""
+    step = Interval(Number, start=1e-16, end=float_info.max, default=1, help="""
     The step added or subtracted to the current value.
     """)
 
-    page_step_multiplier = Interval(Float, start=0, end=inf, default=10, help="""
+    page_step_multiplier = Interval(Number, start=0, end=float_info.max, default=10, help="""
     Defines the multiplication factor applied to step when the page up and page
     down keys are pressed.
     """)
 
-    wheel_wait = Either(Int, Float, default=100, help="""
+    wheel_wait = Either(Int, Number, default=100, help="""
     Defines the debounce time in ms before committing a value changed with the
     mouse wheel.
     """)
