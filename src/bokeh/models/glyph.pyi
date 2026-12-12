@@ -10,6 +10,7 @@ from typing import TypedDict, Unpack
 
 from ..core.has_props import HasProps
 from ..model.model import Model, _ModelInit
+from .coordinates import PlotMapping
 from .graphics import PathPlacement
 
 class _GlyphInit(_ModelInit, total=False):
@@ -18,6 +19,8 @@ class _GlyphInit(_ModelInit, total=False):
 class Glyph(Model):
     @abstractmethod
     def __init__(self, **kwargs: Unpack[_GlyphInit]) -> None: ...
+
+    def coordinate_error(self, mapping: PlotMapping) -> str | None: ...
 
 class _XYGlyphInit(_GlyphInit, total=False):
     ...
